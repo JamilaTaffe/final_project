@@ -1,0 +1,50 @@
+---
+title: "Relationship Between Work Arrangements and Employee Well-Being"
+author: "Jamila Taffe"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+
+library(dplyr)
+library(ggplot2)
+library(knitr)
+
+source("../R/analysis.R")
+```
+
+# Introduction
+
+Work arrangements have changed considerably in recent years, making it important to understand how onsite, hybrid, and remote work may relate to employee well-being. This report examines the relationship between work arrangement, burnout, and work-life balance using the Remote Work Health Impact Survey 2025 dataset.
+
+Research question: How are different work arrangements associated with employee burnout and work-life balance?
+
+The analysis uses survey data to examine three work arrangements: onsite, hybrid, and remote, and focuses on burnout levels and work-life balance scores.
+
+# Results
+
+## Table 1. Burnout by Work Arrangement
+
+The table presents the number and percentage of respondents reporting each burnout level within their work arrangement.
+
+```{r table-1}
+burnout_table %>%
+  kable(
+    caption = "Burnout Levels by Work Arrangement",
+    col.names = c("Work Arrangement", "Burnout Level", "Number", "Percentage (%)")
+  )
+```
+
+## Figure 1. Work-Life Balance by Burnout Level
+
+The figure compares work-life balance scores across burnout categories.
+
+```{r figure-1, fig.width=7, fig.height=5}
+print(burnout_plot)
+```
+
+# Conclusion
+
+Understanding the relationship between work arrangements and employee well-being can help organizations consider how workplace policies support employees. 
