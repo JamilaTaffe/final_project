@@ -5,3 +5,6 @@ report:
 
 clean:
 	rm -f final_report.html
+
+install:
+	Rscript -e "renv::restore(prompt = FALSE)"

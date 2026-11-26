@@ -19,9 +19,15 @@ report
 3. Run: make report
 
 # Where to find analysis code
-* Table 1: Located in R folder called analysis. R,
+* Table 1: Located in R folder then file called analysis. R,
 it groups the data by work arrangement and burnout level
 and calculates counts and percentages
-* Figure 1: Located in R folder called analysis.R,
+* Figure 1: Located in R folder then file called analysis.R,
 this creates a boxplot comparing work-life balance
 across burnout levels
+
+## Restoring Package environment 
+After cloning the repository, in the folder containing the Makefile, open a terminal and run: 
+```bash
+make install
+```
