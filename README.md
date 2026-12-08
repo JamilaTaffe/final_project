@@ -11,7 +11,7 @@ well as create the table and figure
 final HTML report
 * Makefile: contains the command for generating the final
 report
-*Report:contains final_report html
+*Report:contains the report created by docker
 * final_report.html: generated final HTML report
 * Dockerfile: builds the docker image
 
@@ -36,5 +36,5 @@ across burnout levels
 
 # Creating the report with Docker
  In the project folder run either:
-  `make docker-report` or `make docker-report windows`
+  `make docker-report` or `make docker-report-windows`
 The final report will be located in report/final_report.html
