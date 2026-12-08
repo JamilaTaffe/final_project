@@ -1,10 +1,18 @@
-.PHONY: report clean
+IMAGE = jamilataffe/final_project
+
+.PHONY: report clean install docker-report docker-report-windows
 
 report: 
-	Rscript -e "rmarkdown::render('report/final_report.Rmd', output_file='final_report.html', output_dir='.', knit_root_dir='.')"
+	Rscript -e "rmarkdown::render('rmd/final_report.Rmd', output_file='final_report.html', output_dir='.', knit_root_dir='.')"
 
-clean:
+clean: 
 	rm -f final_report.html
 
 install:
 	Rscript -e "renv::restore(prompt = FALSE)"
+
+docker-report:
+	mkdir -p report && docker run --rm -v "$$(pwd)/report":/home/rstudio/final_project/report $(IMAGE)
+
+docker-report-windows:
+	mkdir -p report && docker run --rm -v "/$$(pwd)/report":/home/rstudio/final_project/report $(IMAGE)
