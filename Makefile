@@ -12,7 +12,7 @@ install:
 	Rscript -e "renv::restore(prompt = FALSE)"
 
 docker-report:
-	mkdir -p report && docker run --rm -v "$$(pwd)/report":/home/rstudio/final_project/report $(IMAGE)
+	mkdir -p report && docker run --rm --platform linux/amd64 -v "$$(pwd)/report":/home/rstudio/final_project/report $(IMAGE)
 
 docker-report-windows:
-	mkdir -p report && docker run --rm -v "/$$(pwd)/report":/home/rstudio/final_project/report $(IMAGE)
+	mkdir -p report && docker run --rm --platform linux/amd64 -v "/$$(pwd)/report":/home/rstudio/final_project/report $(IMAGE)
